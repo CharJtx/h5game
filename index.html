@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>剧情猜拳游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="screen active">
+            <h1>剧情猜拳游戏</h1>
+            <p>一个充满挑战的冒险故事</p>
+            <button id="start-btn" class="btn-primary">开始游戏</button>
+        </div>
+
+        <!-- 游戏主界面 -->
+        <div id="game-screen" class="screen">
+            <!-- 顶部信息栏 -->
+            <div id="top-bar">
+                <div id="chapter-info">章节 <span id="chapter-num">1</span></div>
+                <div id="score-info">胜利次数: <span id="wins">0</span></div>
+            </div>
+
+            <!-- 角色立绘区域 -->
+            <div id="character-container">
+                <img id="character-image" class="character-media" style="display: none;" alt="角色图片">
+                <video id="character-video" class="character-media" style="display: none;" autoplay loop muted playsinline></video>
+            </div>
+
+            <!-- 对话框 -->
+            <div id="dialogue-box">
+                <div id="speaker-name"></div>
+                <div id="dialogue-text"></div>
+                <div id="continue-indicator">▼ 点击继续</div>
+            </div>
+        </div>
+
+        <!-- 猜拳游戏界面 -->
+        <div id="rps-screen" class="screen">
+            <div class="rps-container">
+                <h2>挑战时刻！</h2>
+                <p id="rps-instruction">选择你的出招！</p>
+                
+                <!-- 猜拳界面的媒体显示区域 -->
+                <div id="rps-media-container">
+                    <img id="rps-image" class="rps-media" style="display: none;" alt="挑战图片">
+                    <video id="rps-video" class="rps-media" style="display: none;" autoplay loop muted playsinline></video>
+                </div>
+                
+                <div id="rps-choices">
+                    <button class="rps-btn" data-choice="rock">
+                        <span class="rps-icon">✊</span>
+                        <span>石头</span>
+                    </button>
+                    <button class="rps-btn" data-choice="paper">
+                        <span class="rps-icon">✋</span>
+                        <span>布</span>
+                    </button>
+                    <button class="rps-btn" data-choice="scissors">
+                        <span class="rps-icon">✌️</span>
+                        <span>剪刀</span>
+                    </button>
+                </div>
+
+                <div id="rps-result" class="hidden">
+                    <div id="battle-display">
+                        <div class="choice-display">
+                            <p>你的选择</p>
+                            <span id="player-choice" class="choice-icon"></span>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="choice-display">
+                            <p>对手选择</p>
+                            <span id="opponent-choice" class="choice-icon"></span>
+                        </div>
+                    </div>
+                    <h3 id="result-text"></h3>
+                    <button id="rps-continue-btn" class="btn-primary">继续</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结局界面 -->
+        <div id="end-screen" class="screen">
+            <h1>游戏结束</h1>
+            <p id="end-message"></p>
+            <div id="final-stats">
+                <p>完成章节数: <span id="final-chapters">0</span></p>
+                <p>总胜利次数: <span id="final-wins">0</span></p>
+            </div>
+            <button id="restart-btn" class="btn-primary">重新开始</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+

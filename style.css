@@ -1,0 +1,443 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-container {
+    width: 95%;
+    max-width: 1200px;
+    height: 90vh;
+    min-height: 700px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    position: relative;
+}
+
+/* 通用屏幕样式 */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* 开始界面 */
+#start-screen {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#start-screen h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#start-screen p {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+}
+
+/* 按钮样式 */
+.btn-primary {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 游戏主界面 */
+#game-screen {
+    padding: 0;
+    background: linear-gradient(to bottom, #e0c3fc 0%, #8ec5fc 100%);
+}
+
+#top-bar {
+    width: 100%;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#chapter-info, #score-info {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+#character-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.character-media {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+    display: block;
+    margin: 0 auto;
+}
+
+.character-media.talking {
+    animation: bounce 0.5s ease;
+}
+
+.character-media.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 对话框 */
+#dialogue-box {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#dialogue-box:hover {
+    background: rgba(255, 255, 255, 1);
+}
+
+#speaker-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+#dialogue-text {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #333;
+    min-height: 60px;
+}
+
+#continue-indicator {
+    text-align: right;
+    color: #999;
+    margin-top: 10px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* 猜拳游戏界面 */
+#rps-screen {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 20px;
+}
+
+.rps-container {
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 100%;
+}
+
+.rps-container h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#rps-instruction {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+/* 猜拳界面的媒体显示区域 */
+#rps-media-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 15px;
+    min-height: 200px;
+}
+
+.rps-media {
+    max-width: 90%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: block;
+}
+
+.rps-media.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+#rps-choices {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.rps-btn {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+    flex-shrink: 0;
+}
+
+.rps-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.rps-icon {
+    font-size: 2.5em;
+}
+
+.rps-btn span:last-child {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #f5576c;
+}
+
+/* 猜拳结果 */
+#rps-result {
+    margin-top: 20px;
+    flex-shrink: 0;
+}
+
+#rps-result.hidden {
+    display: none;
+}
+
+#battle-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.choice-display {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.choice-display p {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.choice-icon {
+    font-size: 4em;
+    display: block;
+}
+
+.vs {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+#result-text {
+    font-size: 2em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#result-text.win {
+    color: #4ade80;
+}
+
+#result-text.lose {
+    color: #f87171;
+}
+
+#result-text.draw {
+    color: #fbbf24;
+}
+
+/* 结局界面 */
+#end-screen {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#end-screen h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#end-message {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+#final-stats {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+#final-stats p {
+    font-size: 1.3em;
+    margin: 10px 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    #game-container {
+        width: 98%;
+        height: 95vh;
+    }
+    
+    #character-container {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    #game-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        min-height: 100vh;
+    }
+
+    #character-container {
+        padding: 10px;
+    }
+
+    .character-media {
+        max-width: 95%;
+        max-height: 90%;
+    }
+
+    #rps-media-container {
+        min-height: 150px;
+        margin-bottom: 10px;
+    }
+
+    .rps-media {
+        max-width: 95%;
+    }
+
+    .rps-container h2 {
+        font-size: 1.5em;
+        margin-bottom: 8px;
+    }
+
+    #rps-instruction {
+        font-size: 1em;
+        margin-bottom: 10px;
+    }
+
+    #rps-choices {
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .rps-btn {
+        padding: 15px;
+        min-width: 80px;
+    }
+
+    .rps-icon {
+        font-size: 2em;
+    }
+
+    #battle-display {
+        gap: 15px;
+    }
+
+    .choice-icon {
+        font-size: 2.5em;
+    }
+}
+
+@media (max-width: 480px) {
+    #character-container {
+        padding: 5px;
+    }
+    
+    .character-media {
+        max-width: 100%;
+        max-height: 85%;
+    }
+}
+
